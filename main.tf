@@ -18,5 +18,15 @@ resource "azurerm_api_management_certificate" "api_management_certificates" {
   key_vault_identity_client_id = each.value.key_vault_identity_client_id
   key_vault_secret_id          = each.value.key_vault_secret_id
   password                     = each.value.password != null ? each.value.password : try(data.azurerm_key_vault_secret.password[each.key].value, null)
+
+  dynamic "timeouts" {
+    for_each = each.value.timeouts != null ? [each.value.timeouts] : []
+    content {
+      create = timeouts.value.create
+      delete = timeouts.value.delete
+      read   = timeouts.value.read
+      update = timeouts.value.update
+    }
+  }
 }
 
