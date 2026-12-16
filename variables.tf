@@ -43,6 +43,22 @@ EOT
   validation {
     condition = alltrue([
       for k, v in var.api_management_certificates : (
+        (v.data_key_vault_id == null) == (v.data_key_vault_secret_name == null)
+      )
+    ])
+    error_message = "must set both data_key_vault_id and data_key_vault_secret_name, or neither"
+  }
+  validation {
+    condition = alltrue([
+      for k, v in var.api_management_certificates : (
+        (v.password_key_vault_id == null) == (v.password_key_vault_secret_name == null)
+      )
+    ])
+    error_message = "must set both password_key_vault_id and password_key_vault_secret_name, or neither"
+  }
+  validation {
+    condition = alltrue([
+      for k, v in var.api_management_certificates : (
         can(regex("^[a-zA-Z0-9]([a-zA-Z0-9-_]{0,78}[a-zA-Z0-9])?$", v.name))
       )
     ])
